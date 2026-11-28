@@ -1,6 +1,6 @@
 # Heimdallr
 
-[![tests](https://github.com/YOUR_USERNAME/heimdallr/actions/workflows/test.yml/badge.svg)](https://github.com/YOUR_USERNAME/heimdallr/actions)
+[![tests](https://github.com/Hou-ssam56/heimdallr/actions/workflows/test.yml/badge.svg)](https://github.com/Hou-ssam56/heimdallr/actions)
 ![python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
@@ -50,7 +50,7 @@ matters more than collection.
 Heimdallr is a normal command-line tool. It needs Python 3.9 or newer and uses only the standard library.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/heimdallr.git && cd heimdallr
+git clone https://github.com/Hou-ssam56/heimdallr.git && cd heimdallr
 pip install .            # adds the `heimdallr` command (or: pipx install .)
 heimdallr --help
 ```

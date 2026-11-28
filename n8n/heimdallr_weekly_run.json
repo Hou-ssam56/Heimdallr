@@ -1,0 +1,37 @@
+{
+  "name": "Heimdallr weekly run",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [ { "field": "weeks", "weeksInterval": 1, "triggerAtDay": [1], "triggerAtHour": 3 } ] } },
+      "id": "n1", "name": "Every Monday 03:00", "type": "n8n-nodes-base.scheduleTrigger", "typeVersion": 1.2, "position": [0, 0]
+    },
+    {
+      "parameters": { "command": "docker run --rm -v /home/YOUR_USER/easm/data:/data easm vulnweb.com --runs /data/runs" },
+      "id": "n2", "name": "Run pipeline (Docker)", "type": "n8n-nodes-base.executeCommand", "typeVersion": 1, "position": [240, 0]
+    },
+    {
+      "parameters": { "command": "cat /home/YOUR_USER/easm/data/runs/vulnweb.com/latest/changes.json" },
+      "id": "n3", "name": "Read changes.json", "type": "n8n-nodes-base.executeCommand", "typeVersion": 1, "position": [480, 0]
+    },
+    {
+      "parameters": { "jsCode": "const r = JSON.parse($input.first().json.stdout);\nconst lines = r.changes.map(c => '- ' + c.text).join('\\n');\nreturn [{ json: { ...r, message: `Heimdallr ${r.domain}: ${r.changes.length} change(s) since the previous run\\n\\n${lines}\\n\\nFindings now: ${JSON.stringify(r.counts)}` } }];" },
+      "id": "n4", "name": "Parse result", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [720, 0]
+    },
+    {
+      "parameters": { "conditions": { "options": { "caseSensitive": true, "typeValidation": "strict" }, "combinator": "and", "conditions": [ { "leftValue": "={{ $json.has_changes }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true", "singleValue": true } } ] } },
+      "id": "n5", "name": "Anything changed?", "type": "n8n-nodes-base.if", "typeVersion": 2, "position": [960, 0]
+    },
+    {
+      "parameters": { "fromEmail": "YOUR_EMAIL@example.com", "toEmail": "YOUR_EMAIL@example.com", "subject": "=Heimdallr alert: {{ $json.domain }} changed", "emailFormat": "text", "text": "={{ $json.message }}" },
+      "id": "n6", "name": "Send alert email", "type": "n8n-nodes-base.emailSend", "typeVersion": 2.1, "position": [1200, -80]
+    }
+  ],
+  "connections": {
+    "Every Monday 03:00": { "main": [ [ { "node": "Run pipeline (Docker)", "type": "main", "index": 0 } ] ] },
+    "Run pipeline (Docker)": { "main": [ [ { "node": "Read changes.json", "type": "main", "index": 0 } ] ] },
+    "Read changes.json": { "main": [ [ { "node": "Parse result", "type": "main", "index": 0 } ] ] },
+    "Parse result": { "main": [ [ { "node": "Anything changed?", "type": "main", "index": 0 } ] ] },
+    "Anything changed?": { "main": [ [ { "node": "Send alert email", "type": "main", "index": 0 } ], [] ] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

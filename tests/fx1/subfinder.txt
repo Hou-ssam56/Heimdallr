@@ -1,0 +1,14 @@
+rest.vulnweb.com
+testhtml5.vulnweb.com
+testaspnet.vulnweb.com
+testasp.vulnweb.com
+testphp.vulnweb.com
+www.vulnweb.com
+shared-junk.vulnweb.com
+sjunk0.vulnweb.com
+sjunk1.vulnweb.com
+sjunk2.vulnweb.com
+sjunk3.vulnweb.com
+sjunk4.vulnweb.com
+sjunk5.vulnweb.com
+sjunk6.vulnweb.com

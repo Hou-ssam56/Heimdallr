@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heimdallr"
+dynamic = ["version"]
+description = "The watchman for your external attack surface: maps a domain's footprint and reports what changed."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["easm", "osint", "attack-surface", "reconnaissance", "security"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Environment :: Console",
+]
+
+[project.scripts]
+heimdallr = "heimdallr.cli:entry"
+
+[tool.setuptools]
+packages = ["heimdallr"]
+
+[tool.setuptools.dynamic]
+version = { attr = "heimdallr.__version__" }
+
+[tool.setuptools.package-data]
+heimdallr = ["data/manual/*.csv"]

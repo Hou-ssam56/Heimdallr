@@ -1,0 +1,11 @@
+id,asset,finding,evidence,impact,likelihood,fix,score,severity
+F01,"rest, testasp, testaspnet","Unsupported software versions (ASP.NET 2.0, IIS 8.5, PHP 7.1.26)",Server and technology detection,4,4,Update or replace the components; isolate them until then,16,High
+F02,"rest, testasp, testaspnet",No HTTPS: pages are served over plain HTTP,"http answers, https does not",4,3,Enable HTTPS and redirect all traffic to it,12,High
+F03,"rest, testasp, testaspnet","No protective HTTP headers (CSP, X-Frame-Options, X-Content-Type-Options, HSTS)",Response headers,2,4,Add the headers in the server configuration,8,Medium
+F04,"rest, testasp, testaspnet, testphp",Exact software versions announced in Server and X-Powered-By headers,Response headers,1,4,Hide or generalize version banners,4,Low
+F05,rest.vulnweb.com,API documentation and authentication methods publicly visible and indexed,Google: rest.vulnweb.com/docs,1,4,Restrict documentation to authorized users and block indexing,4,Low
+F06,localhost,DNS record pointing to the loopback address 127.0.0.1,DNS,2,2,Remove the record,4,Low
+F07,testphp.vulnweb.com,Text file ipaddresses.txt publicly indexed (content not reviewed),Google filetype:txt,2,2,Review the content; remove or restrict it if not needed,4,Low
+F08,"admin, testhtml5, vulnweb.com, www",Names resolve in DNS but give no web response (possible forgotten or restricted assets),Direct web requests time out,2,2,Confirm the status of each host and remove unused DNS records,4,Low
+F09,all hosts,"Several hostnames share one server, so one compromise can affect several sites",IP analysis (18.215.71.186: 2 names; 44.228.249.3: 4 names; 44.238.29.244: 2 names),2,2,Separate critical applications onto different servers,4,Low
+F10,all hosts,Public third-party pages list the domain and describe its technologies,"Google, Pastebin, GitHub",1,3,Monitor public mentions and avoid exposing internal details,3,Low

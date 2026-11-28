@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
-runs/
-data/
+/runs/
+/data/
 .env
 *.log
 build/

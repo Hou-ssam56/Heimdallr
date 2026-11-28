@@ -1,0 +1,4 @@
+id,asset,finding,evidence,impact,likelihood,fix
+F05,rest.vulnweb.com,API documentation and authentication methods publicly visible and indexed,Google: rest.vulnweb.com/docs,1,4,Restrict documentation to authorized users and block indexing
+F07,testphp.vulnweb.com,Text file ipaddresses.txt publicly indexed (content not reviewed),Google filetype:txt,2,2,Review the content; remove or restrict it if not needed
+F10,all hosts,Public third-party pages list the domain and describe its technologies,"Google, Pastebin, GitHub",1,3,Monitor public mentions and avoid exposing internal details
